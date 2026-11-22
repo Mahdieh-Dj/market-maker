@@ -1,0 +1,54 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  sessions     Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Stock {
+  id             String   @id @default(cuid())
+  name           String
+  code           String   @unique
+  minBubbleRange Decimal
+  maxBubbleRange Decimal
+  isActive       Boolean  @default(true)
+  lastPrice      Decimal?
+  lastBubble     Decimal?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model StockObservation {
+  id        String   @id @default(cuid())
+  updated   Int
+  failed    Int
+  skipped   Int
+  messages  Json
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

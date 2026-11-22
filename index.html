@@ -1,0 +1,1378 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#153f36" />
+    <title>دیدبان | پنل آربیتراژ سهام</title>
+    <style>
+      :root {
+        --ink: #173c34;
+        --green: #18775b;
+        --mint: #dff3e8;
+        --paper: #f5f7f5;
+        --muted: #7b8982;
+        --line: #e6ece7;
+        --red: #b65b57;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Tahoma, "Segoe UI", sans-serif;
+        font-size: 14px;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button,
+      a,
+      input {
+        outline-offset: 5px;
+      }
+      button {
+        transition:
+          background 0.18s,
+          transform 0.18s;
+      }
+      button:hover {
+        filter: brightness(0.96);
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      a {
+        color: inherit;
+      }
+      svg {
+        display: block;
+      }
+      button svg {
+        pointer-events: none;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+      .brand-mark {
+        height: 41px;
+        width: 41px;
+        border-radius: 13px;
+        background: #d4efb3;
+        color: #173c34;
+        display: grid;
+        place-items: center;
+      }
+      .brand-mark svg {
+        width: 25px;
+        height: 25px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: #9aaf9e;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .login {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .login-intro {
+        background: #153f36;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+        padding: 60px 11%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 100vh;
+      }
+      .login-intro:after {
+        content: "";
+        width: 580px;
+        height: 580px;
+        border: 1px solid #ffffff0b;
+        position: absolute;
+        bottom: -290px;
+        left: -170px;
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 75px #ffffff03,
+          0 0 0 150px #ffffff03;
+        pointer-events: none;
+      }
+      .intro-main {
+        position: relative;
+        z-index: 1;
+        margin: 70px 0;
+      }
+      .intro-main h1 {
+        font-size: 42px;
+        line-height: 1.8;
+        letter-spacing: -1.8px;
+        margin: 18px 0;
+      }
+      .intro-main h1 span {
+        color: #c8e9a8;
+      }
+      .intro-main p {
+        color: #b3c8bf;
+        line-height: 2.2;
+        max-width: 390px;
+      }
+      .market-art {
+        margin-top: 35px;
+        background: #ffffff08;
+        border: 1px solid #ffffff14;
+        border-radius: 18px;
+        padding: 24px;
+        max-width: 420px;
+      }
+      .art-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #b8ccc2;
+        font-size: 11px;
+      }
+      .art-heading strong {
+        color: #d1edac;
+        font-size: 18px;
+        direction: ltr;
+      }
+      .market-art svg {
+        width: 100%;
+        height: 100px;
+        margin-top: 20px;
+      }
+      .intro-footer {
+        color: #9fb9ab;
+        font-size: 11px;
+        z-index: 1;
+        line-height: 2;
+      }
+      .login-main {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 50px 30px;
+        position: relative;
+        background: #fbfcfa;
+      }
+      .login-box {
+        width: 100%;
+        max-width: 365px;
+      }
+      .login-top {
+        position: absolute;
+        top: 36px;
+        left: 40px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .small-tag {
+        display: inline-flex;
+        gap: 7px;
+        align-items: center;
+        background: #eaf2e8;
+        padding: 7px 11px;
+        border-radius: 6px;
+        font-size: 11px;
+        color: #5b7754;
+      }
+      .dot {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #80ad57;
+      }
+      .login-box h2 {
+        font-size: 28px;
+        margin: 22px 0 10px;
+        letter-spacing: -1px;
+      }
+      .login-box > p {
+        line-height: 2;
+        font-size: 12px;
+        margin-bottom: 32px;
+        color: var(--muted);
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        margin-bottom: 10px;
+      }
+      .field {
+        width: 100%;
+        height: 49px;
+        border: 1px solid #dfe6df;
+        border-radius: 9px;
+        background: #fff;
+        padding: 0 14px;
+        color: var(--ink);
+      }
+      .field:focus {
+        border-color: var(--green);
+        outline: 2px solid #18775b18;
+      }
+      .input-group {
+        margin-bottom: 22px;
+      }
+      .password-wrap {
+        position: relative;
+      }
+      .password-wrap input {
+        padding-left: 48px;
+      }
+      .eye {
+        position: absolute;
+        left: 8px;
+        top: 8px;
+        width: 34px;
+        height: 34px;
+        border: 0;
+        background: none;
+        color: #8a9890;
+        display: grid;
+        place-items: center;
+      }
+      .eye svg {
+        width: 19px;
+        height: 19px;
+      }
+      .login-options {
+        font-size: 11px;
+        margin: 6px 0 25px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: #677b70;
+      }
+      .login-options input {
+        accent-color: var(--green);
+      }
+      .login-options label {
+        margin: 0;
+        font-size: 11px;
+      }
+      .primary {
+        border: 0;
+        background: var(--ink);
+        color: #fff;
+        border-radius: 9px;
+        padding: 14px 22px;
+      }
+      .login-submit {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        align-items: center;
+      }
+      .demo-note {
+        margin-top: 22px !important;
+        padding: 12px;
+        border: 1px dashed #dbe4d9;
+        border-radius: 8px;
+        text-align: center;
+        line-height: 1.9 !important;
+        font-size: 10px !important;
+      }
+      .login-bottom {
+        position: absolute;
+        bottom: 25px;
+        font-size: 10px;
+        color: #9ba79e;
+      }
+      .app {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 235px minmax(0, 1fr);
+      }
+      .sidebar {
+        background: #163e35;
+        color: white;
+        padding: 32px 23px;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .sidebar .brand {
+        padding: 0 9px;
+      }
+      .sidebar .eyebrow {
+        margin: 12px 62px 45px 0;
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+      .nav-label {
+        font-size: 10px;
+        color: #8fa89c;
+        margin: 0 15px 15px;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 15px;
+        border: 1px solid #ffffff15;
+        border-radius: 9px;
+        background: #ffffff0c;
+        color: #e4f0e8;
+        font-size: 12px;
+        width: 100%;
+        text-align: right;
+      }
+      .nav-item svg {
+        width: 18px;
+        height: 18px;
+      }
+      .nav-badge {
+        margin-right: auto;
+        background: #d0e9ae;
+        color: #304e36;
+        font-size: 10px;
+        padding: 3px 6px;
+        border-radius: 4px;
+      }
+      .sidebar-note {
+        margin-top: 30px;
+        padding: 18px 15px;
+        border-top: 1px solid #ffffff14;
+        color: #b0c5b8;
+        font-size: 11px;
+        line-height: 2;
+      }
+      .sidebar-note strong {
+        display: block;
+        color: #d3e6ca;
+        font-weight: 400;
+        margin-bottom: 8px;
+      }
+      .sidebar-bottom {
+        margin-top: auto;
+        padding-top: 60px;
+      }
+      .demo-status {
+        font-size: 10px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        color: #bdd0c2;
+        padding: 15px 10px;
+      }
+      .profile {
+        border-top: 1px solid #ffffff19;
+        padding: 20px 2px 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #e1edd7;
+        color: #426147;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+      }
+      .profile-name {
+        font-size: 11px;
+        line-height: 1.8;
+      }
+      .profile-name small {
+        color: #9ab3a4;
+        font-size: 9px;
+      }
+      .logout {
+        margin-right: auto;
+        border: 0;
+        background: transparent;
+        color: #b7ccbf;
+        padding: 7px;
+      }
+      .logout svg {
+        width: 19px;
+        height: 19px;
+      }
+      .workspace {
+        min-width: 0;
+      }
+      .topbar {
+        height: 85px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        padding: 0 42px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+      }
+      .breadcrumb {
+        color: #99a49d;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .breadcrumb strong {
+        font-weight: 400;
+        color: #385647;
+      }
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        color: #859387;
+      }
+      .demo-pill {
+        padding: 7px 10px;
+        border: 1px solid #e0e7db;
+        color: #78876a;
+        border-radius: 6px;
+        font-size: 10px;
+      }
+      .content {
+        padding: 38px 42px;
+        max-width: 1600px;
+        margin: auto;
+      }
+      .page-title {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+      .page-title h1 {
+        font-size: 26px;
+        letter-spacing: -1px;
+        margin: 0 0 10px;
+      }
+      .page-title p {
+        margin: 0;
+        font-size: 11px;
+        line-height: 1.9;
+        color: var(--muted);
+      }
+      .secondary {
+        background: white;
+        border: 1px solid #dce5dc;
+        color: #43624b;
+        padding: 11px 15px;
+        border-radius: 8px;
+        font-size: 11px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        white-space: nowrap;
+      }
+      .secondary svg {
+        width: 15px;
+        height: 15px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 30px;
+      }
+      .stat {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 23px;
+        position: relative;
+      }
+      .stat-label {
+        font-size: 11px;
+        color: #7e8d81;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .stat-icon {
+        width: 27px;
+        height: 27px;
+        border-radius: 7px;
+        background: #f1f5ed;
+        display: grid;
+        place-items: center;
+        font-size: 16px;
+        color: #6c8960;
+      }
+      .stat-value {
+        font-size: 29px;
+        margin: 16px 0 10px;
+        letter-spacing: -1px;
+      }
+      .stat-value small {
+        font-size: 11px;
+        letter-spacing: 0;
+        color: #93a08e;
+        margin-right: 5px;
+      }
+      .stat-foot {
+        font-size: 10px;
+        color: #96a28f;
+        line-height: 1.8;
+      }
+      .stat-foot .green {
+        color: #428463;
+      }
+      .stat.highlight {
+        background: #eaf1e4;
+        border-color: #dfe8d6;
+      }
+      .stat.highlight .stat-icon {
+        background: #dce8d1;
+      }
+      .table-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .table-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 25px;
+      }
+      .table-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .count {
+        font-size: 10px;
+        font-weight: 400;
+        background: #eff3ed;
+        color: #7d8f74;
+        border-radius: 5px;
+        padding: 4px 7px;
+      }
+      .search {
+        position: relative;
+        width: 255px;
+      }
+      .search input {
+        height: 38px;
+        width: 100%;
+        border: 1px solid #e4e9e2;
+        background: #fbfcfa;
+        border-radius: 7px;
+        padding: 0 36px 0 12px;
+        font-size: 10px;
+      }
+      .search svg {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        right: 12px;
+        top: 11px;
+        color: #94a08e;
+      }
+      .table-scroll {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        white-space: nowrap;
+        text-align: right;
+      }
+      thead {
+        background: #f8faf6;
+        color: #889380;
+        font-size: 10px;
+      }
+      th {
+        font-weight: 400;
+        padding: 15px 20px;
+        border-block: 1px solid #edf0e9;
+      }
+      td {
+        padding: 21px 20px;
+        border-bottom: 1px solid #edf0e9;
+        font-size: 12px;
+      }
+      th:first-child,
+      td:first-child {
+        padding-right: 25px;
+      }
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      tbody tr:hover {
+        background: #fbfcf9;
+      }
+      .stock-name {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .stock-icon {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border: 1px solid #e0e7db;
+        border-radius: 10px;
+        font-size: 11px;
+        background: #f5f7f0;
+        color: #788b69;
+      }
+      .stock-detail {
+        font-size: 10px;
+        color: #98a08e;
+        margin-top: 6px;
+      }
+      .code {
+        font-size: 10px;
+        letter-spacing: 0.5px;
+        color: #74816b;
+      }
+      .numeric {
+        font-family: Tahoma, sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      .range {
+        color: #7e8b74;
+      }
+      .price-unit {
+        font-size: 9px;
+        color: #a3aa9a;
+        margin-right: 4px;
+      }
+      .bubble {
+        display: inline-flex;
+        justify-content: center;
+        min-width: 65px;
+        direction: ltr;
+        padding: 6px 9px;
+        border-radius: 6px;
+        font-size: 11px;
+      }
+      .bubble.in {
+        color: #487a50;
+        background: #edf5e8;
+      }
+      .bubble.out {
+        background: #fbefed;
+        color: #b56b60;
+      }
+      .table-footer {
+        padding: 18px 25px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 10px;
+        color: #98a18e;
+      }
+      .legend {
+        display: flex;
+        gap: 14px;
+      }
+      .legend span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .legend i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #84a96c;
+      }
+      .legend .outside {
+        background: #d19685;
+      }
+      .empty {
+        text-align: center;
+        padding: 45px;
+        color: #89957e;
+      }
+      .footnote {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        font-size: 10px;
+        line-height: 2;
+        color: #9aa38f;
+        margin-top: 22px;
+      }
+      .footer-brand {
+        font-size: 11px;
+        color: #839276;
+        white-space: nowrap;
+      }
+      .toast {
+        position: fixed;
+        bottom: 25px;
+        left: 25px;
+        background: #183f35;
+        color: #fff;
+        border: 1px solid #49685a;
+        padding: 14px 22px;
+        border-radius: 10px;
+        font-size: 12px;
+        box-shadow: 0 8px 30px #143b3426;
+        z-index: 5;
+      }
+      @media (min-width: 1600px) {
+        .content {
+          padding-top: 55px;
+        }
+        .intro-main h1 {
+          font-size: 50px;
+        }
+      }
+      @media (max-width: 1100px) {
+        .app {
+          grid-template-columns: 190px minmax(0, 1fr);
+        }
+        .sidebar {
+          padding-inline: 15px;
+        }
+        .content {
+          padding: 28px 23px;
+        }
+        .topbar {
+          padding-inline: 23px;
+        }
+        .stats {
+          gap: 12px;
+        }
+        .stat {
+          padding: 18px;
+        }
+        td,
+        th {
+          padding-inline: 14px;
+        }
+        .login-intro {
+          padding-inline: 10%;
+        }
+        .intro-main h1 {
+          font-size: 34px;
+        }
+      }
+      @media (max-width: 760px) {
+        .login {
+          grid-template-columns: 1fr;
+        }
+        .login-intro {
+          display: none;
+        }
+        .login-main {
+          min-height: 100vh;
+          padding: 80px 25px;
+        }
+        .app {
+          display: block;
+        }
+        .sidebar {
+          min-height: 0;
+          padding: 18px 22px;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .sidebar .brand {
+          font-size: 21px;
+          padding: 0;
+        }
+        .sidebar .brand-mark {
+          width: 34px;
+          height: 34px;
+          border-radius: 10px;
+        }
+        .sidebar .eyebrow,
+        .nav-label,
+        .sidebar-note,
+        .sidebar-bottom .demo-status,
+        .profile-name,
+        .avatar,
+        .nav-item {
+          display: none;
+        }
+        .sidebar-bottom {
+          padding: 0;
+          margin: 0;
+        }
+        .profile {
+          border: 0;
+          padding: 0;
+        }
+        .logout {
+          padding: 7px;
+        }
+        .topbar {
+          height: 61px;
+          padding-inline: 20px;
+        }
+        .topbar-left {
+          gap: 10px;
+        }
+        .topbar-left time {
+          display: none;
+        }
+        .content {
+          padding: 25px 17px;
+        }
+        .page-title {
+          align-items: flex-start;
+          margin-bottom: 23px;
+        }
+        .page-title h1 {
+          font-size: 22px;
+        }
+        .page-title p {
+          font-size: 10px;
+          max-width: 240px;
+        }
+        .page-title .secondary {
+          padding: 9px;
+          font-size: 10px;
+        }
+        .stats {
+          gap: 8px;
+          margin-bottom: 22px;
+        }
+        .stat {
+          padding: 14px 10px;
+          border-radius: 9px;
+        }
+        .stat-label {
+          font-size: 9px;
+          gap: 4px;
+        }
+        .stat-icon {
+          display: none;
+        }
+        .stat-value {
+          font-size: 24px;
+        }
+        .stat-value small {
+          font-size: 9px;
+        }
+        .stat-foot {
+          font-size: 8px;
+        }
+        .table-toolbar {
+          padding: 20px 15px;
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .search {
+          width: 100%;
+        }
+        .table-footer {
+          padding: 17px 15px;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+        .footnote {
+          font-size: 9px;
+          flex-direction: column;
+        }
+        .brand-mark svg {
+          width: 23px;
+        }
+        .login-bottom {
+          font-size: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      style="display: none"
+      aria-hidden="true"
+    >
+      <symbol id="logo" viewBox="0 0 24 24">
+        <path
+          d="M4 17V9m5 8V5m5 12v-6m5 6V3"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="search-icon" viewBox="0 0 24 24">
+        <circle
+          cx="10.5"
+          cy="10.5"
+          r="6.5"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="1.5"
+        />
+        <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.5" />
+      </symbol>
+      <symbol id="exit-icon" viewBox="0 0 24 24">
+        <path
+          d="M9 4H4v16h5m5-12 4 4-4 4m-6-4h12"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+    <main id="login" class="login">
+      <section class="login-intro" aria-label="معرفی دیدبان">
+        <div class="brand">
+          <span class="brand-mark"
+            ><svg><use href="#logo" /></svg></span
+          >دیدبان
+        </div>
+        <div class="intro-main">
+          <div class="eyebrow">DIDBAN / MARKET MONITOR</div>
+          <h1>نگاهی دقیق‌تر،<br /><span>تصمیمی آگاهانه‌تر.</span></h1>
+          <p>
+            قیمت‌ها و حباب سهام را در یک نگاه ببینید و فاصله‌ آن‌ها را با
+            محدوده‌ موردنظر خود دنبال کنید.
+          </p>
+          <div class="market-art">
+            <div class="art-heading">
+              <span>نمایی از پایش بازار</span><strong>نبض فرصت‌ها ↗</strong>
+            </div>
+            <svg
+              viewBox="0 0 360 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="#c9eaa6" stop-opacity=".18" />
+                  <stop offset="1" stop-color="#c9eaa6" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M0 87H360M0 45H360M0 5H360" stroke="#ffffff0c" />
+              <path
+                d="M0 86 25 78 43 82 65 58 86 65 111 47 131 55 150 41 170 48 195 23 215 35 236 21 252 29 275 8 300 17 320 9 340 15 360 2V100H0Z"
+                fill="url(#fade)"
+              />
+              <path
+                d="m0 86 25-8 18 4 22-24 21 7 25-18 20 8 19-14 20 7 25-25 20 12 21-14 16 8 23-21 25 9 20-8 20 6 20-13"
+                fill="none"
+                stroke="#c9eaa6"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
+        <div class="intro-footer">
+          پنل پایش آربیتراژ سهام<br />ساده، متمرکز و همیشه در یک نگاه.
+        </div>
+      </section>
+      <section class="login-main">
+        <span class="login-top">پنل اختصاصی پایش بازار</span>
+        <div class="login-box">
+          <span class="small-tag"><i class="dot"></i>به دیدبان خوش آمدید</span>
+          <h2>ورود به حساب کاربری</h2>
+          <p>برای مشاهده‌ فهرست سهام، وارد پنل خود شوید.</p>
+          <form id="login-form">
+            <div class="input-group">
+              <label for="username">نام کاربری</label
+              ><input
+                class="field"
+                id="username"
+                name="username"
+                autocomplete="username"
+                placeholder="نام کاربری خود را وارد کنید"
+                required
+              />
+            </div>
+            <div class="input-group">
+              <label for="password">رمز عبور</label>
+              <div class="password-wrap">
+                <input
+                  class="field"
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="رمز عبور خود را وارد کنید"
+                  required
+                /><button
+                  class="eye"
+                  id="toggle-password"
+                  type="button"
+                  aria-label="نمایش رمز عبور"
+                  aria-pressed="false"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  >
+                    <path
+                      d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"
+                    />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="login-options">
+              <i class="dot"></i><span>نسخه‌ نمایشی رابط کاربری</span>
+            </div>
+            <button class="primary login-submit" type="submit">
+              ورود به پنل <span aria-hidden="true">←</span>
+            </button>
+          </form>
+          <p class="demo-note">
+            برای دیدن طرح، نام کاربری و رمز دلخواه وارد کنید.<br />این نسخه به
+            سامانه‌ احراز هویت متصل نیست.
+          </p>
+        </div>
+        <span class="login-bottom">دیدبان · پنل پایش آربیتراژ سهام</span>
+      </section>
+    </main>
+    <div id="dashboard" class="app" hidden>
+      <aside class="sidebar">
+        <div>
+          <div class="brand">
+            <span class="brand-mark"
+              ><svg><use href="#logo" /></svg></span
+            >دیدبان
+          </div>
+          <div class="eyebrow">دیده بان</div>
+        </div>
+        <div class="nav-label">فضای کاری</div>
+        <div class="nav-item" aria-current="page">
+          <svg><use href="#logo" /></svg>دیده‌بان سهام<span class="nav-badge"
+            >۸</span
+          >
+        </div>
+        <div class="sidebar-note">
+          <strong>هر فرصت، از یک نگاه شروع می‌شود.</strong>محدوده‌ حباب هر سهم
+          را در کنار آخرین قیمت آن بررسی کنید.
+        </div>
+        <div class="sidebar-bottom">
+          <div class="demo-status">
+            <i class="dot"></i>حالت نمایشی · داده‌های نمونه
+          </div>
+          <div class="profile">
+            <span class="avatar">کا</span>
+            <div class="profile-name">
+              <span id="display-name">کاربر</span><br /><small
+                >حساب نمایشی</small
+              >
+            </div>
+            <button
+              class="logout"
+              id="logout"
+              aria-label="خروج از حساب"
+              title="خروج از حساب"
+            >
+              <svg><use href="#exit-icon" /></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+      <div class="workspace">
+        <header class="topbar">
+          <div class="breadcrumb">
+            فضای کاری <span>／</span><strong>دیده‌بان سهام</strong>
+          </div>
+          <div class="topbar-left">
+            <time id="today"></time><span class="demo-pill">نسخه‌ نمایشی</span>
+          </div>
+        </header>
+        <main class="content">
+          <div class="page-title">
+            <div>
+              <h1>دیده‌بان سهام</h1>
+              <p>قیمت‌ها، حباب‌ها و فرصت‌های بازار؛ همه در یک قاب.</p>
+            </div>
+            <button id="refresh" class="secondary">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7" /></svg
+              >بازخوانی نمونه
+            </button>
+          </div>
+          <section class="stats" aria-label="خلاصه سهام">
+            <article class="stat">
+              <div class="stat-label">
+                <span class="stat-icon">▤</span>سهام تحت پایش
+              </div>
+              <div class="stat-value">۸ <small>نماد</small></div>
+              <div class="stat-foot">در فهرست دیده‌بان شما</div>
+            </article>
+            <article class="stat highlight">
+              <div class="stat-label">
+                <span class="stat-icon">↗</span>در محدوده‌ حباب
+              </div>
+              <div class="stat-value">۵ <small>نماد</small></div>
+              <div class="stat-foot">
+                <span class="green">داخل بازه‌ حداقل و حداکثر</span>
+              </div>
+            </article>
+            <article class="stat">
+              <div class="stat-label">
+                <span class="stat-icon">◷</span>آخرین بارگذاری نمونه
+              </div>
+              <div class="stat-value" id="updated-at">—</div>
+              <div class="stat-foot">قیمت‌ها و حباب‌ها همگی نمونه‌اند</div>
+            </article>
+          </section>
+          <section class="table-card" aria-label="فهرست سهام">
+            <div class="table-toolbar">
+              <div class="table-title">
+                فهرست سهام <span class="count" id="count">۸ نماد</span>
+              </div>
+              <div class="search">
+                <svg><use href="#search-icon" /></svg
+                ><input
+                  id="search"
+                  type="search"
+                  aria-label="جست‌وجوی نام یا کد سهم"
+                  placeholder="جست‌وجوی نام یا کد سهم…"
+                />
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">نام سهم</th>
+                    <th scope="col">کد سهم</th>
+                    <th scope="col">حداقل حباب (%)</th>
+                    <th scope="col">حداکثر حباب (%)</th>
+                    <th scope="col">آخرین قیمت</th>
+                    <th scope="col">آخرین حباب (%)</th>
+                  </tr>
+                </thead>
+                <tbody id="stocks"></tbody>
+              </table>
+            </div>
+            <div id="empty" class="empty" hidden>
+              سهمی با این نام یا کد پیدا نشد.
+            </div>
+            <div class="table-footer">
+              <span id="results">نمایش ۸ نماد از ۸ نماد</span>
+              <div class="legend">
+                <span><i></i>در محدوده</span
+                ><span><i class="outside"></i>خارج از محدوده</span>
+              </div>
+            </div>
+          </section>
+          <div class="footnote">
+            <span
+              >تمام اعداد این صفحه آزمایشی هستند. محدوده‌ها شامل حداقل و حداکثر
+              حباب هستند؛ قیمت‌ها به ریال نمایش داده می‌شوند.</span
+            ><span class="footer-brand">دیدبان / پایش آربیتراژ</span>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script>
+      const stocks = [
+        {
+          name: "فولاد مبارکه اصفهان",
+          symbol: "فولاد",
+          code: "IRO1FOLD0001",
+          min: -3,
+          max: 3,
+          price: 4820,
+          bubble: 1.24,
+          icon: "ف",
+        },
+        {
+          name: "ملی صنایع مس ایران",
+          symbol: "فملی",
+          code: "IRO1MSMI0001",
+          min: -2,
+          max: 4,
+          price: 6940,
+          bubble: 2.16,
+          icon: "م",
+        },
+        {
+          name: "پتروشیمی پردیس",
+          symbol: "شپدیس",
+          code: "IRO1PRDZ0001",
+          min: -4,
+          max: 2,
+          price: 183500,
+          bubble: -1.82,
+          icon: "پ",
+        },
+        {
+          name: "سرمایه‌گذاری تأمین اجتماعی",
+          symbol: "شستا",
+          code: "IRO1TAMN0001",
+          min: -2,
+          max: 2,
+          price: 1260,
+          bubble: 4.35,
+          icon: "ش",
+        },
+        {
+          name: "پالایش نفت اصفهان",
+          symbol: "شپنا",
+          code: "IRO1PNES0001",
+          min: -3,
+          max: 3,
+          price: 8530,
+          bubble: -2.4,
+          icon: "ن",
+        },
+        {
+          name: "بانک ملت",
+          symbol: "وبملت",
+          code: "IRO1BMLT0001",
+          min: -1,
+          max: 2,
+          price: 3180,
+          bubble: 3.12,
+          icon: "ب",
+        },
+        {
+          name: "گسترش نفت و گاز پارسیان",
+          symbol: "پارسان",
+          code: "IRO1PASN0001",
+          min: -5,
+          max: 1,
+          price: 24200,
+          bubble: -3.65,
+          icon: "گ",
+        },
+        {
+          name: "معدنی و صنعتی گل‌گهر",
+          symbol: "کگل",
+          code: "IRO1GOLG0001",
+          min: -2,
+          max: 3,
+          price: 5720,
+          bubble: -4.18,
+          icon: "ک",
+        },
+      ];
+      const $ = (id) => document.getElementById(id);
+      const number = (n, digits = 0) =>
+        new Intl.NumberFormat("fa-IR", {
+          maximumFractionDigits: digits,
+          minimumFractionDigits: digits,
+        }).format(n);
+      const normalize = (s) =>
+        s.replace(/ي/g, "ی").replace(/ك/g, "ک").toLowerCase().trim();
+      function render() {
+        const query = normalize($("search").value);
+        const filtered = stocks.filter((s) =>
+          normalize(s.name + " " + s.symbol + " " + s.code).includes(query),
+        );
+        $("stocks").innerHTML = filtered
+          .map((s) => {
+            const inside = s.bubble >= s.min && s.bubble <= s.max;
+            return `<tr><td><div class="stock-name"><span class="stock-icon" aria-hidden="true">${s.icon}</span><div>${s.symbol}<div class="stock-detail">${s.name}</div></div></div></td><td><span class="code" dir="ltr">${s.code}</span></td><td class="numeric range"><bdi>${number(s.min, 1)}</bdi></td><td class="numeric range"><bdi>${number(s.max, 1)}</bdi></td><td class="numeric">${number(s.price)}<span class="price-unit">ریال</span></td><td><span class="bubble ${inside ? "in" : "out"}" aria-label="${inside ? "در محدوده" : "خارج از محدوده"}">${number(s.bubble, 2)}٪</span></td></tr>`;
+          })
+          .join("");
+        $("count").textContent = number(filtered.length) + " نماد";
+        $("results").textContent =
+          `نمایش ${number(filtered.length)} نماد از ${number(stocks.length)} نماد`;
+        $("empty").hidden = filtered.length !== 0;
+      }
+      function updateTime() {
+        $("updated-at").textContent = new Intl.DateTimeFormat("fa-IR", {
+          hour: "2-digit",
+          minute: "2-digit",
+          timeZone: "Asia/Tehran",
+        }).format(new Date());
+      }
+      $("login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!$("username").value.trim()) {
+          $("username").setCustomValidity("نام کاربری را وارد کنید.");
+          $("username").reportValidity();
+          return;
+        }
+        $("display-name").textContent = $("username").value.trim();
+        $("password").value = "";
+        $("password").type = "password";
+        $("toggle-password").setAttribute("aria-pressed", "false");
+        $("toggle-password").setAttribute("aria-label", "نمایش رمز عبور");
+        $("login").hidden = true;
+        $("dashboard").hidden = false;
+        updateTime();
+        $("search").focus();
+      });
+      $("username").addEventListener("input", () =>
+        $("username").setCustomValidity(""),
+      );
+      $("toggle-password").addEventListener("click", () => {
+        const show = $("password").type === "password";
+        $("password").type = show ? "text" : "password";
+        $("toggle-password").setAttribute(
+          "aria-label",
+          show ? "پنهان کردن رمز عبور" : "نمایش رمز عبور",
+        );
+        $("toggle-password").setAttribute("aria-pressed", String(show));
+      });
+      $("logout").addEventListener("click", () => {
+        $("dashboard").hidden = true;
+        $("login").hidden = false;
+        $("search").value = "";
+        render();
+        $("username").focus();
+      });
+      $("search").addEventListener("input", render);
+      let toastTimer;
+      $("refresh").addEventListener("click", () => {
+        render();
+        updateTime();
+        $("toast").textContent =
+          "داده‌های نمونه بازخوانی شدند؛ اتصال به بازار فعال نیست.";
+        $("toast").hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => ($("toast").hidden = true), 4000);
+      });
+      $("today").textContent = new Intl.DateTimeFormat("fa-IR", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        timeZone: "Asia/Tehran",
+      }).format(new Date());
+      render();
+    </script>
+  </body>
+</html>
